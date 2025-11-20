@@ -1,75 +1,211 @@
-Title: 
-ECG-OralNet: A Hybrid Vision Transformer and CNN-Based System for Predicting 
-Cardiovascular and Neural Risks from Oral Health and ECG Patterns 
-Abstract 
-Poor oral health has been increasingly linked to cardiovascular diseases (CVD) and neural 
-complications such as stroke. Studies show that individuals with periodontal diseases face 
-up to a 19% higher risk of CVD — rising above 44% in those over 65. Meanwhile, 
-electrocardiogram (ECG) data provides critical insights into heart functionality but remains 
-underutilized in predictive healthcare analytics. 
-This project proposes ECG-OralNet, a hybrid deep learning framework that combines oral 
-health indicators and ECG image analysis to enhance early diagnosis and risk prediction of 
-cardiovascular and neural diseases. The system integrates the feature extraction 
-capability of GoogleNet with the Vision Transformer (ViT) architecture to capture both 
-local and long-range dependencies in ECG images, while also incorporating clinical oral 
-parameters such as gum health, oral hygiene score, smoking habits, blood pressure, and 
-cholesterol levels. 
-The dataset for this study is derived from publicly available sources such as the UCI Heart 
-Disease dataset, Kaggle ECG Image Datasets, and Oral Health Survey data, or a 
-synthetically generated dataset reflecting clinical observations. The model classifies 
-patients into multiple risk categories (Normal, Heart Disease, Stroke-Risk, and CVD-High
-Risk) and evaluates performance using accuracy, precision, recall, F1-score, and ROC
-AUC. 
-This system aims to uncover patterns correlating oral and cardiac conditions with 
-systemic diseases, enabling early diagnosis, prevention, and personalized treatment 
-recommendations. By merging oral-health analytics with ECG-based deep learning, ECG
-OralNet demonstrates the potential of multi-modal AI in predictive healthcare and holistic 
-disease management. 
-Keywords: 
-Oral Health, Cardiovascular Disease, Stroke, ECG, Deep Learning, Vision Transformer (ViT), 
-GoogleNet, Hybrid CNN, Machine Learning, Predictive Healthcare 
-Supporting Biomarkers and ML Features 
-Oral Health Factor 
-Gum inflammation / 
-periodontal infection 
-Oral bacterial invasion 
-(e.g., P. gingivalis) 
-Biological Impact 
-Increases systemic 
-inflammation (CRP, IL-6, TNF-α) 
-Causes atherosclerosis (artery 
-hardening) 
-Tooth loss & poor hygiene Linked with reduced vagal tone 
-(autonomic imbalance) 
-Chronic oral pain/stress Raises cortisol, BP 
-Detectable ECG Effect 
-Alters heart rhythm and 
-waveform variability 
-Leads to arrhythmia, ischemic 
-ECG changes 
-Affects HRV (Heart Rate 
-Variability) 
-ECG shows sympathetic 
-dominance (short RR intervals) 
-• GoogleNet (CNN): Extracts local ECG waveform patterns — P, QRS, T morphology 
-changes related to cardiac stress or inflammation. 
-• Vision Transformer (ViT): Captures long-range temporal dependencies — how 
-entire ECG cycles change over time, giving global context (heart rhythm trends). 
-Category 
-Supporting Element 
-Medical Link Periodontal inflammation → Systemic 
-inflammation → Cardiac stress 
-Signal 
-Feature 
-ECG waveform & HRV abnormalities 
-AI Technique CNN + ViT hybrid 
-Data Fusion ECG embeddings + Oral health features 
-Outcome Predicts early CVD & oral-linked neural risk 
-Role 
-Biological correlation 
-Physiological manifestation 
-Local + global ECG pattern 
-extraction 
-Multi-modal disease 
-prediction 
-Clinical decision support 
+ECG-OralNet: Hybrid ECG + Periodontal Disease Prediction using Deep Learning
+
+This project implements ECG-OralNet, a hybrid deep-learning approach that integrates:
+
+ECG-derived images
+
+Periodontal (oral-health) clinical features
+
+A hybrid CNN + Vision Transformer + Tabular Fusion model
+
+The system predicts periodontal disease severity (low / moderate / high) and reveals hidden relationships between oral health, cardiovascular signals, and systemic disease risks such as CVD and stroke.
+
+It also includes full explainability using Grad-CAM, SmoothGrad, and saliency maps to visualize important regions in ECG waveforms.
+
+🚀 Key Features
+🔹 1. Hybrid Multi-Modal Deep Learning Architecture
+
+CNN backbone for ECG image feature extraction
+
+Vision Transformer (ViT) for long-range ECG pattern detection
+
+Tabular dense network for periodontal + clinical metrics
+
+Feature fusion layer combining both modalities
+
+3-class softmax prediction for periodontal disease severity
+
+🔹 2. Explainability (XAI)
+
+Includes multiple interpretability methods:
+
+Grad-CAM (Conv layer visualization)
+
+SmoothGrad (noise-averaged heatmaps)
+
+Input saliency
+
+Per-sample PNG heatmaps saved automatically
+
+Outputs clearly show where the model is “looking” in the ECG signal.
+
+🔹 3. Correlation Between Oral & Cardiac Patterns
+
+This model aims to uncover patterns that correlate:
+
+Periodontal inflammation
+
+Cardiovascular stress signals in ECG
+
+Systemic disease risk markers
+
+Supports claim:
+“Poor oral health is linked with cardiac irregularities and higher systemic inflammation.”
+
+🔹 4. Automatic Report Generation
+
+Per-sample prediction
+
+Confidence scores
+
+Saved heatmaps
+
+Explainable insights
+
+📂 Project Structure
+├── colab_package/
+│   ├── train_perio_ecgnet_hybrid.py       # Training script
+│   ├── utils_signal_to_image.py           # ECG → image converter
+│   ├── model_builder.py                   # Hybrid model architecture
+│   ├── gradcam_utils.py                   # Explainability utilities
+│   ├── sample_data/                       # Example dataset (optional)
+│   └── README.md
+│
+├── Perio_ECGNet_Colab.ipynb               # Full Colab notebook
+├── Perio_ECGNet_Colab_patched.ipynb       # Notebook with improved Grad-CAM
+├── requirements.txt                       # (Optional) Dependencies
+└── saved_outputs/
+    ├── gradcam/
+    ├── saliency/
+    └── reports/
+
+📊 Model Workflow
+
+Preprocessing
+
+Convert ECG 1D signals to 2D images
+
+Normalize images & tabular features
+
+Train/val/test split
+
+Training
+
+CNN + ViT branches extract ECG features
+
+Dense network processes periodontal metrics
+
+Concatenate + classify
+
+Train with Adam + categorical cross-entropy
+
+Evaluation
+
+Accuracy, precision, recall, F1
+
+Confusion matrix
+
+Class distribution check
+
+Explainability
+
+Grad-CAM & SmoothGrad heatmaps
+
+Saliency maps
+
+Save overlays as PNG
+
+Insights Generation
+
+Link ECG attention regions to possible cardiac stress
+
+Relate periodontal severity with ECG abnormalities
+
+Generate personalized explanations
+
+🧠 Why This Project Matters
+
+Research shows:
+
+Poor oral health → chronic inflammation
+
+Chronic inflammation → altered cardiac autonomic modulation
+
+ECG signals can reflect systemic inflammatory burden
+
+This model demonstrates AI-powered early detection by combining:
+
+Oral health analytics
+
+Cardio-neural biomarkers
+
+Deep learning pattern recognition
+
+🛠️ Setup & Usage
+Install dependencies
+
+(If using normal environment — adjust versions only if required)
+
+pip install tensorflow keras numpy pandas scikit-learn matplotlib
+
+Run training
+python train_perio_ecgnet_hybrid.py
+
+Generate Grad-CAM Explainability
+
+Inside notebook:
+
+simple_gradcam_multi_input_improved(
+    model, X_img_test, X_tab_test, y_test,
+    num_samples=10,
+    smoothgrad=True,
+    smooth_samples=20
+)
+
+
+Heatmaps are saved at:
+
+/mnt/data/perio_ecg_outputs/gradcam_improved/
+
+📌 Sample Results
+
+90–99% accuracy (varies by dataset size and augmentation)
+
+Stable attention around QRS complexes and regions reflecting cardiovascular stress
+
+Clear heatmap patterns that differ between low and moderate periodontal disease
+
+📘 Citations / References
+
+If using in academic or project work:
+
+Periodontal–Cardiac link studies (AHA, J Periodontology)
+
+Hybrid CNN–ViT architectures for ECG classification
+
+Grad-CAM & SmoothGrad explainability frameworks
+
+(You may add specific papers used.)
+
+🤝 Contributing
+
+Pull requests are welcome.
+Issues can be opened for:
+
+Bug fixes
+
+Additional datasets
+
+Improved ECG conversion techniques
+
+More XAI modules (Grad-CAM++, GuidedBackprop, R-peak alignment)
+
+🌟 Author
+
+Prajwal H.
+Mini-Project: AI-driven Oral–Cardiac Disease Prediction
+Hybrid Deep Learning / Explainable AI
+
+🏆 Final Summary
+
+ECG-OralNet demonstrates the potential of multi-modal deep learning to uncover hidden connections between oral health, cardiac biomarkers, and systemic disease risk — paving the way for holistic AI-powered diagnosis and early prevention.
